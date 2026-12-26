@@ -1,0 +1,33 @@
+{
+  "tool": "backtest-checks",
+  "version": "0.2.0",
+  "name": "Deribit options, fills the model kept",
+  "input_sha256": "264be8933d99569a66ba32d4cf921c2683dc94edd8e61004b8997b0f9ba814c9",
+  "sample": {
+    "trades": 12,
+    "days": 12,
+    "first": "2026-11-29",
+    "last": "2026-12-10",
+    "mean_net_per_day": -2162.560858333333,
+    "mean_gross_per_day": 3035.3489666666665,
+    "win_rate_days": 0.0
+  },
+  "trials": 2,
+  "config": {
+    "how": "sum",
+    "min_days": 30,
+    "min_t": 2.0,
+    "lags": null,
+    "block": null,
+    "draws": 5000,
+    "cost_stress": 1.5,
+    "drop_days": 3,
+    "min_dsr": 0.95,
+    "max_p": 0.05,
+    "seed": 0
+  },
+  "checks": {},
+  "failed": [],
+  "not_run": [],
+  "verdict": "insufficient_data"
+}

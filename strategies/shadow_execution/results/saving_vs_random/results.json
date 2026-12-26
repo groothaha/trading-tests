@@ -1,0 +1,33 @@
+{
+  "tool": "backtest-checks",
+  "version": "0.2.0",
+  "name": "Shadow orders vs random timing",
+  "input_sha256": "2acb55cd11e502861cca782cedd4d80b6aedbdb0f0ab8a637128ec6c30dc86de",
+  "sample": {
+    "trades": 51,
+    "days": 17,
+    "first": "2025-07-01",
+    "last": "2026-11-01",
+    "mean_net_per_day": -0.02791325490196078,
+    "mean_gross_per_day": -0.021362529411764707,
+    "win_rate_days": 0.29411764705882354
+  },
+  "trials": 2,
+  "config": {
+    "how": "mean",
+    "min_days": 30,
+    "min_t": 2.0,
+    "lags": null,
+    "block": null,
+    "draws": 5000,
+    "cost_stress": 1.5,
+    "drop_days": 3,
+    "min_dsr": 0.95,
+    "max_p": 0.05,
+    "seed": 0
+  },
+  "checks": {},
+  "failed": [],
+  "not_run": [],
+  "verdict": "insufficient_data"
+}

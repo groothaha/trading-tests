@@ -1,0 +1,99 @@
+{
+  "tool": "backtest-checks",
+  "version": "0.2.0",
+  "name": "Limit-up short, backtest",
+  "input_sha256": "de56d2822db71bd8fab51f43723cf136138d73fb5daf658a9d8c4778fbc3cc0e",
+  "sample": {
+    "trades": 2034,
+    "days": 357,
+    "first": "2025-04-01",
+    "last": "2026-09-23",
+    "mean_net_per_day": 0.034270698588758586,
+    "mean_gross_per_day": 0.04292885121838627,
+    "win_rate_days": 0.7058823529411765
+  },
+  "trials": 14,
+  "config": {
+    "how": "mean",
+    "min_days": 30,
+    "min_t": 2.0,
+    "lags": null,
+    "block": null,
+    "draws": 5000,
+    "cost_stress": 1.5,
+    "drop_days": 3,
+    "min_dsr": 0.95,
+    "max_p": 0.05,
+    "seed": 0
+  },
+  "checks": {
+    "mean": {
+      "status": "pass",
+      "rule": "t of the daily mean >= 2",
+      "values": {
+        "t": 8.232173954508033,
+        "lags": 5
+      }
+    },
+    "bootstrap": {
+      "status": "pass",
+      "rule": "95% interval of the daily mean is above 0",
+      "values": {
+        "low": 0.02610653672188593,
+        "high": 0.042508251875466585
+      }
+    },
+    "costs": {
+      "status": "pass",
+      "rule": "mean stays above 0 with costs x1.5",
+      "values": {
+        "mean": 0.02994162227394474,
+        "break_even_multiple": 4.9581998671964085
+      }
+    },
+    "periods": {
+      "status": "pass",
+      "rule": "both halves of the sample are above 0",
+      "values": {
+        "first_half": 0.027591497178603857,
+        "second_half": 0.04091258602455491,
+        "years_positive": 2,
+        "years": 2,
+        "by_year": {
+          "2025": 0.027203742054701042,
+          "2026": 0.04137735712581645
+        }
+      }
+    },
+    "best_days": {
+      "status": "pass",
+      "rule": "mean stays above 0 without the best 3 days",
+      "values": {
+        "mean": 0.03292217775758987
+      }
+    },
+    "many_tries": {
+      "status": "pass",
+      "rule": "deflated Sharpe >= 0.95 after 14 tries",
+      "values": {
+        "dsr": 0.999999999094932
+      }
+    },
+    "placebo": {
+      "status": "not_run",
+      "rule": "no placebo returns were given",
+      "values": {}
+    },
+    "random_timing": {
+      "status": "not_run",
+      "rule": "no random-timing comparison was given",
+      "values": {}
+    }
+  },
+  "failed": [],
+  "not_run": [
+    "placebo",
+    "random_timing"
+  ],
+  "verdict": "pass"
+}

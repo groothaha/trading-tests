@@ -1,0 +1,130 @@
+{
+  "tool": "backtest-checks",
+  "version": "0.2.0",
+  "name": "Overnight Nasdaq",
+  "input_sha256": "418e3d235f1d36032ded6fe9774a8a9be410a58cc7b80fb829a2d3f361ef3e6b",
+  "sample": {
+    "trades": 6991,
+    "days": 6991,
+    "first": "1999-03-11",
+    "last": "2026-12-23",
+    "mean_net_per_day": 0.0003558393606064941,
+    "mean_gross_per_day": 0.000555839360606494,
+    "win_rate_days": 0.5444142468888571
+  },
+  "trials": 67,
+  "config": {
+    "how": "mean",
+    "min_days": 30,
+    "min_t": 2.0,
+    "lags": null,
+    "block": null,
+    "draws": 5000,
+    "cost_stress": 1.5,
+    "drop_days": 3,
+    "min_dsr": 0.95,
+    "max_p": 0.05,
+    "seed": 0
+  },
+  "checks": {
+    "mean": {
+      "status": "pass",
+      "rule": "t of the daily mean >= 2",
+      "values": {
+        "t": 3.650785944214004,
+        "lags": 10
+      }
+    },
+    "bootstrap": {
+      "status": "pass",
+      "rule": "95% interval of the daily mean is above 0",
+      "values": {
+        "low": 0.0001620051892790734,
+        "high": 0.0005475070278930059
+      }
+    },
+    "costs": {
+      "status": "pass",
+      "rule": "mean stays above 0 with costs x1.5",
+      "values": {
+        "mean": 0.00025583936060649394,
+        "break_even_multiple": 2.7791968030324687
+      }
+    },
+    "periods": {
+      "status": "pass",
+      "rule": "both halves of the sample are above 0",
+      "values": {
+        "first_half": 0.0003861791273247497,
+        "second_half": 0.0003255082723112128,
+        "years_positive": 22,
+        "years": 28,
+        "by_year": {
+          "1999": 0.0030522214563106793,
+          "2000": 0.0013958040873015872,
+          "2001": -0.000278951693548387,
+          "2002": -0.0007592376190476189,
+          "2003": 0.0007503841269841271,
+          "2004": 0.00039789273809523804,
+          "2005": 0.00043356329365079355,
+          "2006": 8.136840637450201e-05,
+          "2007": 0.0005405499203187251,
+          "2008": -0.0007750109486166008,
+          "2009": 0.0003049688095238096,
+          "2010": 0.0004616969444444444,
+          "2011": -7.079646825396837e-05,
+          "2012": 0.00032069628,
+          "2013": 0.0005293401190476191,
+          "2014": 0.00045084535714285713,
+          "2015": 0.0002894555555555554,
+          "2016": -0.00020233380952380938,
+          "2017": 0.0005502808366533863,
+          "2018": 0.0003964202788844621,
+          "2019": 0.0003906002380952381,
+          "2020": 0.0008342751383399208,
+          "2021": 0.0004188605158730159,
+          "2022": -0.0010720899601593624,
+          "2023": 0.00025637096,
+          "2024": 0.0009326694047619048,
+          "2025": 0.0004405525600000001,
+          "2026": 0.0003727314227642276
+        }
+      }
+    },
+    "best_days": {
+      "status": "pass",
+      "rule": "mean stays above 0 without the best 3 days",
+      "values": {
+        "mean": 0.0003264154636519744
+      }
+    },
+    "many_tries": {
+      "status": "fail",
+      "rule": "deflated Sharpe >= 0.95 after 67 tries",
+      "values": {
+        "dsr": 0.8133746345123183
+      }
+    },
+    "placebo": {
+      "status": "pass",
+      "rule": "t of (strategy - placebo) >= 2",
+      "values": {
+        "t": 3.178147736839033,
+        "placebo_mean": -0.00021497734801888128,
+        "method": "same days"
+      }
+    },
+    "random_timing": {
+      "status": "not_run",
+      "rule": "no random-timing comparison was given",
+      "values": {}
+    }
+  },
+  "failed": [
+    "many_tries"
+  ],
+  "not_run": [
+    "random_timing"
+  ],
+  "verdict": "fail"
+}

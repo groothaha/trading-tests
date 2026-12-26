@@ -1,0 +1,17 @@
+{
+  "overnight_after_costs": {
+    "yearly_return": 0.0825,
+    "sharpe": 0.62,
+    "max_drawdown": -0.39
+  },
+  "daytime_before_costs": {
+    "yearly_return": -0.0298,
+    "sharpe": -0.02,
+    "max_drawdown": -0.881
+  },
+  "buy_and_hold": {
+    "yearly_return": 0.1046,
+    "sharpe": 0.5,
+    "max_drawdown": -0.83
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "all_days_pnl": -94761.91,
+  "test_pnl": -23253.074,
+  "test_kept_pnl": -4518.784,
+  "test_kept_ci": [
+    -7247.0,
+    -2271.0
+  ],
+  "gain_over_random_skipping": 8239.544,
+  "gain_ci": [
+    6527.0,
+    9841.0
+  ],
+  "share_skipped": 0.451,
+  "test_auc": 0.797,
+  "test_fees": 30716.75,
+  "test_edge": 14988.383
+}

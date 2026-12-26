@@ -1,0 +1,33 @@
+{
+  "tool": "backtest-checks",
+  "version": "0.2.0",
+  "name": "Shadow orders vs aggressive orders",
+  "input_sha256": "7afd3108dea89f36d325cc766072ddef7cc7c179053230b4394d0c3e144d5bc8",
+  "sample": {
+    "trades": 51,
+    "days": 17,
+    "first": "2025-07-01",
+    "last": "2026-11-01",
+    "mean_net_per_day": 1.348929098039216,
+    "mean_gross_per_day": -1.6272367647058825,
+    "win_rate_days": 1.0
+  },
+  "trials": 2,
+  "config": {
+    "how": "mean",
+    "min_days": 30,
+    "min_t": 2.0,
+    "lags": null,
+    "block": null,
+    "draws": 5000,
+    "cost_stress": 1.5,
+    "drop_days": 3,
+    "min_dsr": 0.95,
+    "max_p": 0.05,
+    "seed": 0
+  },
+  "checks": {},
+  "failed": [],
+  "not_run": [],
+  "verdict": "insufficient_data"
+}

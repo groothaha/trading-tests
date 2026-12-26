@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+# rebuilt from Yahoo prices by the script, not shared
+strategies/overnight_nasdaq/results/*.csv
