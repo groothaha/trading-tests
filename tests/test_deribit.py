@@ -7,8 +7,8 @@ def test_pnl_by_hand(load):
     t = pd.DataFrame(dict(s=[1.0], q=[2.0], price=[0.010], mark0=[0.011], F=[50_000.0], H=[-1.0], fill=[50_000.0],
                           markchg_300=[-30.0], hedge_300=[10.0]))
     money, fees = load("deribit_mm").pnl(t, 300)
-    assert fees[0] == pytest.approx(0.0003 * 2 * 50_000 + 0.00035 * 50_000)       # 30 + 17.5
-    assert money[0] == pytest.approx(100 - 30 + 10 - 47.5)                        # edge is 2 x 0.001 x 50,000
+    assert fees[0] == pytest.approx(0.0003 * 2 * 50_000 + 0.00035 * 50_000)  # 30 + 17.5
+    assert money[0] == pytest.approx(100 - 30 + 10 - 47.5)  # edge is 2 x 0.001 x 50,000
 
 
 def test_threshold_skips_the_losers(load):

@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-HOUR, DAY = 3_600_000, 86_400_000               # milliseconds
+HOUR, DAY = 3_600_000, 86_400_000  # milliseconds
 BEFORE, AFTER = 7 * DAY, 1 * DAY
-USD, FEE = 10_000, 5.0                          # position size, exchange fee in bp per side
+USD, FEE = 10_000, 5.0  # position size; exchange fee in bp per side
 
 
 def one_side_cost(dollars_per_minute):
@@ -28,7 +28,7 @@ def short(bars, funding, unlock):
     start, end = unlock - BEFORE, unlock + AFTER
     if start not in bars.index:
         return None
-    if end not in bars.index:                   # trading stopped: use the last price there is
+    if end not in bars.index:  # trading stopped: use the last price there is
         held = bars.index[(bars.index > start) & (bars.index < end)]
         if held.empty:
             return None
@@ -37,7 +37,7 @@ def short(bars, funding, unlock):
     minute = bars.volume.shift(1, fill_value=0) / 60
     cost = (one_side_cost(minute[start]) + one_side_cost(minute[end])) / 1e4
     if bars.high.loc[start : end - 1].max() >= 1.99 * entry:
-        return -1.0, cost                       # the price doubled: the whole stake is gone
+        return -1.0, cost  # the price doubled: the whole stake is gone
     paid = funding[(funding.index > start) & (funding.index <= end)].sum()
     return 1 - exit_ / entry + paid, cost
 

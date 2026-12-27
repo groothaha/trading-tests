@@ -45,4 +45,4 @@ python strategies/overnight_nasdaq/strategy.py
 
 Raw market data is not included, so the other strategy scripts need the data named on their pages. The hashes show that a file has not changed since it was hashed. They do not prove when it was written.
 
-These six are a selection from a larger number of tests, most of which failed. AI tools were used to write code and draft text.
+These six are a selection from a larger number of tests, most of which failed.

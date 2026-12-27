@@ -1,10 +1,10 @@
 # Overnight Nasdaq
 
-**Result: not shown.** It passes six of the seven checks that ran and fails the one that corrects for how many versions I tried.
+Result: **not shown.** It passes six of the seven checks that ran and fails the one that corrects for how many versions I tried.
 
-**Idea.** Stock indices have earned much of their return while the US market is closed. This is well known; I did not discover it.
+Idea: stock indices have earned much of their return while the US market is closed. This is well known; I did not discover it.
 
-**Rule.** Buy QQQ at the close and sell at the next open, every night. No filter, no stop, no leverage. Cost: 1 bp to buy and 1 bp to sell.
+Rule: buy QQQ at the close and sell at the next open, every night. No filter, no stop, no leverage. Cost: 1 bp to buy and 1 bp to sell.
 
 | 1999-03-11 to 2026-12-23 | Yearly return | Sharpe | Worst fall |
 |---|---|---|---|
@@ -16,17 +16,16 @@
 
 - t = 3.65 over 6,991 nights. Both halves of the sample are positive, and so are 22 of 28 years.
 - Nights beat days on the same dates (t = 3.18).
-
 - It is not only market exposure. Measured against buying and holding QQQ, the strategy has a beta of 0.28, and 2.1 bp per day is left over (t = 2.5).
 
 ## What does not
 
-- **Many tries.** I had tried 67 versions of this idea in earlier private research. After correcting for that, the deflated Sharpe ratio is 0.81 and the rule needs 0.95.
-- **Costs.** The average night earns 5.6 bp before costs, so costs of about 2.8 times my assumption would remove all of it. The verdict also depends on them: see the table below.
-- **Long falls.** 2022 lost 10.7 bp per night on average.
-- **It earned less than buying and holding,** with smaller falls.
+- Many tries: I had tried 67 versions of this idea in earlier private research. After correcting for that, the deflated Sharpe ratio is 0.81 and the rule needs 0.95.
+- Costs: the average night earns 5.6 bp before costs, so costs of about 2.8 times my assumption would remove all of it. The verdict also depends on them, see the table below.
+- Long falls: 2022 lost 10.7 bp per night on average.
+- It earned less than buying and holding, with smaller falls.
 
-| Cost per night | Deflated Sharpe ratio (needs 0.95) | Shared checks |
+| Cost per night | Deflated Sharpe (needs 0.95) | Shared checks |
 |---|---|---|
 | 0.5 bp | 0.99 | pass |
 | 1 bp | 0.96 | pass |

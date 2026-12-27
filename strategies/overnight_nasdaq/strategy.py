@@ -12,9 +12,9 @@ import yfinance as yf
 from backtest_checks import check, write
 
 HERE = Path(__file__).parent
-START, END = "1999-03-10", "2026-12-24"   # END is exclusive
-COST = 0.0002      # 1 bp to buy, 1 bp to sell
-TRIALS = 67        # versions of this idea already tried in earlier private research
+START, END = "1999-03-10", "2026-12-24"  # END is exclusive
+COST = 0.0002  # 1 bp each way
+TRIALS = 67  # versions of this idea already tried in earlier private research
 
 
 def nights(px):

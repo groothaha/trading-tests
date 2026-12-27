@@ -17,13 +17,13 @@ from scipy.special import expit
 from scipy.stats import rankdata
 
 HERE = Path(__file__).parent
-SKIP = (0.05, 0.10, 0.20, 0.30, 0.50)           # shares of fills the model may skip, chosen on training days
+SKIP = (0.05, 0.10, 0.20, 0.30, 0.50)  # shares we may skip; the choice is made on training days
 OPTION_FEE, PERP_FEE = 0.0003, 0.00035
 
 
 def pnl(t, seconds):
     """Dollars per fill after `seconds`. s is +1 if we bought the option, q the size, H the perpetual hedge."""
-    edge = t.s * t.q * (t.mark0 - t.price) * t.F                       # bought below or sold above the mark
+    edge = t.s * t.q * (t.mark0 - t.price) * t.F  # bought below or sold above the mark
     fees = OPTION_FEE * t.q * t.F + PERP_FEE * t.H.abs() * t.fill
     return edge + t[f"markchg_{seconds}"] + t[f"hedge_{seconds}"] - fees, fees
 
@@ -64,7 +64,7 @@ def run(t):
     bad = pnl(t, 30)[0].to_numpy() < 0
     train, test = (t.period == 1).to_numpy(), (t.period == 2).to_numpy()
     mean, sd = np.nanmean(X[train], 0), np.nanstd(X[train], 0)
-    Z = np.nan_to_num((X - mean) / np.where(sd > 0, sd, 1))             # a missing value becomes the training mean
+    Z = np.nan_to_num((X - mean) / np.where(sd > 0, sd, 1))  # a missing value becomes the training mean
     p = (model := fit(Z[train], bad[train].astype(float)))(Z)
     keep = p <= threshold(p[train], money[train].to_numpy())
 

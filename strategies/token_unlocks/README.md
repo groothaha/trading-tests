@@ -1,10 +1,10 @@
 # Shorting tokens before a large unlock
 
-**Result: failed.** The idea looked strong until I used unlock schedules as they were visible at the time.
+Result: **failed.** The idea looked strong until I used unlock schedules as they were visible at the time.
 
-**Idea.** When locked tokens are released, new sellers may appear. So short the token before the date.
+Idea: when locked tokens are released, new sellers may appear. So short the token before the date.
 
-**Rule.** Short $10,000 seven days before an unlock of at least 10% of supply, and close one day after it. Costs are 5 bp in fees plus slippage per side, and funding is included. If the price doubles, the whole stake is lost.
+Rule: short $10,000 seven days before an unlock of at least 10% of supply, and close one day after it. Costs are 5 bp in fees plus slippage per side, and funding is included. If the price doubles, the whole stake is lost.
 
 | Schedule used | Trades | Average | t | Winners |
 |---|---|---|---|---|

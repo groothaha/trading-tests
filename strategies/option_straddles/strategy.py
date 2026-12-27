@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).parent
-CHEAP, DEAR = 9, 0                              # deciles of log(past volatility / implied volatility)
+CHEAP, DEAR = 9, 0  # deciles of log(past volatility / implied volatility)
 
 
 def pick(chain):

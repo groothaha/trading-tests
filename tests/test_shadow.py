@@ -19,11 +19,11 @@ SAME = (99.0, 101.0, 5.0, 5.0)
 
 def test_waits_for_the_queue(load):
     done, spent, _ = rest(load, [(1, "sell", 99.0, 3.0, *SAME), (2, "sell", 99.0, 2.4, *SAME)])
-    assert (done, spent) == pytest.approx((0.4, 0.4 * 99))         # 5 were ahead of us and 5.4 traded
+    assert (done, spent) == pytest.approx((0.4, 0.4 * 99))  # 5 were ahead of us and 5.4 traded
 
 
 def test_not_yet_at_the_exchange(load):
-    assert rest(load, [(0.1, "sell", 98.0, 9.0, *SAME)])[0] == 0   # orders need 200 ms to arrive
+    assert rest(load, [(0.1, "sell", 98.0, 9.0, *SAME)])[0] == 0  # orders need 200 ms to arrive
 
 
 def test_trade_through_our_price(load):
@@ -34,7 +34,7 @@ def test_cancel_when_the_best_price_moves(load):
     up = (100.0, 101.0, 1.0, 5.0)
     events = [(1, "quote", 0, 0, *up), (3, "sell", 98.0, 9.0, *up)]
     assert rest(load, events, obs=[(1.5, 100.0)])[0] == 0
-    assert rest(load, events)[0] == pytest.approx(1.0)             # without seeing the move we would have been filled
+    assert rest(load, events)[0] == pytest.approx(1.0)  # without seeing the move we would have been filled
 
 
 def test_rejected_if_it_would_cross(load):

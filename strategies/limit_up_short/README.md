@@ -1,10 +1,10 @@
 # Shorting Korean stocks after a limit-up day
 
-**Result: passed on paper, mostly not tradable.** The shares were hard to borrow.
+Result: **passed on paper, mostly not tradable.** The shares were hard to borrow.
 
-**Idea.** Korean stocks can rise at most 30% in a day. A stock that closes at that limit often opens higher the next morning and then falls back.
+Idea: Korean stocks can rise at most 30% in a day. A stock that closes at that limit often opens higher the next morning and then falls back.
 
-**Rule.** After a close at the upper limit with at least 1 billion won traded, short at the next open and buy back at that day's close. The open has to be above the previous close, because Korea's uptick rule blocks the short otherwise. Costs are the 0.20% sale tax, 0.03% commission, one tick plus impact on each side, and borrowing at 20% a year.
+Rule: after a close at the upper limit with at least 1 billion won traded, short at the next open and buy back at that day's close. The open has to be above the previous close, because Korea's uptick rule blocks the short otherwise. Costs are the 0.20% sale tax, 0.03% commission, one tick plus impact on each side, and borrowing at 20% a year.
 
 | Sample | Trades | Days | Average | t by day | Winners |
 |---|---|---|---|---|---|
@@ -32,4 +32,4 @@ This check came after the results. It uses one day's list for the whole period, 
 - The worst trade lost 31%.
 - The backtest assumes a fill at the opening price.
 
-**Shared checks: pass.** They cannot see whether the shares could be borrowed.
+Shared checks: **pass**. They cannot see whether the shares could be borrowed.

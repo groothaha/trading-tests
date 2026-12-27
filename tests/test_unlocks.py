@@ -18,7 +18,7 @@ def test_profit_funding_and_cost(load):
     funding = pd.Series({UNLOCK - 9 * D: 0.5, UNLOCK - D: 0.002, UNLOCK: -0.001})  # the first is before entry
     gross, cost = load("token_unlocks").short(bars(90.0), funding, UNLOCK)
     assert gross == pytest.approx(0.10 + 0.001)
-    assert cost == pytest.approx(2 * (5 + 5 + 10) / 1e4)                           # $10,000 trades per minute
+    assert cost == pytest.approx(2 * (5 + 5 + 10) / 1e4)  # $10,000 trades per minute
 
 
 def test_doubling_loses_everything(load):
@@ -37,6 +37,6 @@ def test_close_unlocks_are_skipped(load):
 
 def test_slippage_uses_the_hour_before(load):
     b = bars(90.0)
-    b.loc[b.index >= UNLOCK - 7 * D, "volume"] = 6e12              # huge volume, but only from entry on
+    b.loc[b.index >= UNLOCK - 7 * D, "volume"] = 6e12  # huge volume, but only from entry on
     _, cost = load("token_unlocks").short(b, pd.Series(dtype=float), UNLOCK)
     assert cost == pytest.approx((5 + 5 + 10 + 5 + 5) / 1e4, abs=1e-5)

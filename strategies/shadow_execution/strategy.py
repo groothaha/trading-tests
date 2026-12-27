@@ -16,21 +16,22 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).parent
-S = 1_000_000                                   # one second in microseconds
+S = 1_000_000  # one second, in microseconds
 WINDOW, DECIDE, LATENCY = 600 * S, 599 * S, 200_000
-MAKER, TAKER = 1.5, 4.5                         # fees in bp
-FOLLOW_ADDS, FOLLOW_TRADES = 0.05, 0.02         # share of other people's orders / trades we copy
+MAKER, TAKER = 1.5, 4.5  # bp
+FOLLOW_ADDS, FOLLOW_TRADES = 0.05, 0.02  # how much of other people's orders / trades we copy
 USD = 10_000
 ARMS = ("shadow", "random", "aggressive", "immediate")
 
 
 @nb.njit(cache=True)
 def rest(want, start, ev, obs, cand, book, seen):
-    """One passive buy. Returns (quantity filled, money spent).
+    """One passive buy, returns (quantity filled, money spent).
 
-    ev:   time, is_quote, trade_hits_us, price, amount, bid, ask, bid size, ask size (exchange time)
-    obs:  time, bid (what we see, later than the exchange)      cand: time, size (when we may place)
-    book: bid, ask, bid size, ask size at the start              seen: best bid we have seen so far
+    ev holds one row per event in exchange time: time, is_quote, trade_hits_us,
+    price, amount, bid, ask, bid size, ask size.  obs is the same book seen
+    later, as (time, bid).  cand is (time, size) for the moments we may place.
+    book is bid, ask, bid size, ask size at the start, seen the best bid so far.
     """
     NONE, SENT, RESTING, NEVER = 0, 1, 2, 2**62
     bid, ask, bid_size, ask_size = book
@@ -42,11 +43,11 @@ def rest(want, start, ev, obs, cand, book, seen):
         to = obs[0][j] if j < len(obs[0]) else NEVER
         tc = cand[0][k] if k < len(cand[0]) else NEVER
         now = min(te, to, tc, end)
-        if state == SENT and arrive <= now:                       # our order reaches the exchange
+        if state == SENT and arrive <= now:  # our order reaches the exchange
             if price >= ask:
-                state, busy = NONE, arrive                        # would trade at once: rejected
+                state, busy = NONE, arrive  # would trade at once: rejected
             else:
-                state = RESTING                                   # join behind everything already there
+                state = RESTING  # join behind everything already there
                 queue = bid_size if price == bid else 0.0 if price > bid else np.inf
         if state != NONE and cancel <= now:
             state, busy = NONE, cancel
@@ -54,7 +55,7 @@ def rest(want, start, ev, obs, cand, book, seen):
             return filled, spent, ask
         fill = 0.0
         if te == now:
-            if ev[1][i]:                                          # new best quotes
+            if ev[1][i]:  # new best quotes
                 bid, ask, bid_size, ask_size = ev[5][i], ev[6][i], ev[7][i], ev[8][i]
                 if state == RESTING:
                     if price >= ask:
@@ -64,8 +65,8 @@ def rest(want, start, ev, obs, cand, book, seen):
                     elif price > bid:
                         queue = 0.0
                     if fill > 0:
-                        left = 0.0                                # the rest of the order is dropped
-            elif ev[2][i] and state == RESTING:                   # a seller trades
+                        left = 0.0  # the rest of the order is dropped
+            elif ev[2][i] and state == RESTING:  # a seller trades
                 if ev[3][i] < price:
                     fill = min(left, ev[4][i])
                 elif ev[3][i] == price:
@@ -78,7 +79,7 @@ def rest(want, start, ev, obs, cand, book, seen):
                 if left <= tiny:
                     state, busy = NONE, now + LATENCY
             i += 1
-        elif to == now:                                           # best price moved away: cancel
+        elif to == now:  # best price moved away: cancel
             seen = obs[1][j]
             if state != NONE and cancel == NEVER and seen != price:
                 cancel = now + LATENCY
@@ -94,7 +95,7 @@ class Day:
     def __init__(self, folder, date, coin):
         self.key, h = f"{date}|{coin}", dict(np.load(Path(folder) / f"hl_{coin}_{date}.npz"))
         n_t, n_b, by_loc, by_ex = len(h["t_ex"]), len(h["b_ex"]), *(np.argsort(h[c], kind="stable") for c in ("b_loc", "b_ex"))
-        order = np.lexsort((np.r_[np.zeros(n_t), np.ones(n_b)], np.r_[h["t_ex"], h["b_ex"]]))   # trades first
+        order = np.lexsort((np.r_[np.zeros(n_t), np.ones(n_b)], np.r_[h["t_ex"], h["b_ex"]]))  # trades first
         pad = lambda x, first: (np.r_[x, np.zeros(n_b)] if first else np.r_[np.zeros(n_t), x])[order]
         self.t = np.r_[h["t_ex"], h["b_ex"]][order]
         self.side, self.px, self.amt = pad(h["t_side"], 1), pad(h["t_px"], 1), pad(h["t_amt"], 1)
@@ -136,7 +137,7 @@ class Day:
             t, side, size = t[copy], np.where(taker[copy] > 0, 0, 1), amount[copy]
         else:
             t, side, size = self.adds()
-            if arm == "random":                                   # same sizes and number, random times
+            if arm == "random":  # same sizes and number, random times
                 g, parts = self.rng("rand"), []
                 for s in self.starts:
                     for b in (0, 1):
@@ -166,7 +167,7 @@ class Day:
             oa, ob = np.searchsorted(self.obs_t, [s, s + DECIDE], "right")
             o = self.obs[oa:ob]; good = o[:, 0] < o[:, 1]
             for k, sign in ((0, 1.0), (1, -1.0)):
-                flip = lambda x: sign * x[..., [k, 1 - k]]          # best price on our side, then the other
+                flip = lambda x: sign * x[..., [k, 1 - k]]  # best price on our side, then the other
                 m = (t >= s) & (t < s + DECIDE) & (side == k)
                 if arm in ("aggressive", "immediate"):
                     done, spent, _ = self.cross(s, t[m], size[m], flip(self.best))

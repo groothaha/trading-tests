@@ -1,8 +1,8 @@
 """Run the shared checks on every saved return series and rewrite each report.
 
-The number of tries and the overlap in days come from the research records and were
-fixed before the shared checks were run. Overnight Nasdaq has its own script, because
-its returns are rebuilt from Yahoo prices.
+Tries and day overlap come from the research records, fixed before the
+shared checks ran. Overnight Nasdaq is alone in rebuilding its returns
+from Yahoo prices, so it has its own script.
 """
 from pathlib import Path
 

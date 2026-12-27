@@ -11,7 +11,7 @@ def test_one_straddle_by_hand(load):
     w = s.pick(chain)
     assert (w.sym.item(), w.dte.item(), w.strike.item()) == ("AB-C", 30, 100)
     prices = pd.DataFrame({"AB-C": [50.0, 56.0, 56.0]}, index=pd.to_datetime(["2024-01-01", "2024-01-31", "2024-02-05"]))
-    r = s.returns(w, prices).iloc[0]                                # +12%, so a strike of 100 pays 12
+    r = s.returns(w, prices).iloc[0]  # +12%, so a strike of 100 pays 12
     assert (r.mid, r.long, r.short) == pytest.approx((12 / 8 - 1, 12 / 10 - 1, 1 - 12 / 6))
 
 
